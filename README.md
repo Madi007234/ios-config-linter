@@ -74,3 +74,29 @@ Open an issue describing a reproducible example, expected result, and actual res
 ## Project status
 
 Version 0.2.0 is an educational, AI-assisted portfolio prototype. It is not a certified or production-grade product. Test on representative inputs before use.
+
+
+## Local summary / Сводка
+
+Counts devices with at least one item to review. Multiple findings for one device count once.
+
+Показывает число устройств, требующих проверки. Несколько предупреждений по одному устройству считаются один раз.
+
+Install Python 3.10 or newer and open a terminal from the repository directory.
+Установи Python 3.10 или новее и открой терминал в папке репозитория.
+
+**Windows (PowerShell):**
+
+```powershell
+py -3 app.py examples/sample.json --format html --output report.html
+py -3 -m unittest discover -s tests -v
+```
+
+**Linux and macOS:**
+
+```bash
+python3 app.py examples/sample.json --format html --output report.html
+python3 -m unittest discover -s tests -v
+```
+
+Open report.html in a browser. Открой report.html в браузере. Если Windows не узнаёт команду py, попробуй python.

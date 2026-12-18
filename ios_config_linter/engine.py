@@ -19,4 +19,4 @@ def analyze(data):
         add("VTY_AUTH","high",bool(blocks) and all(re.search(r"^\s*login (local|authentication \S+)\s*$",b,re.M) for b in blocks),"Configure local or approved AAA authentication.")
         add("SNMP_COMMUNITY","high",not bool(re.search(r"^snmp-server community ",clean,re.M)),"Prefer approved SNMPv3 policy; review legacy community configuration.")
     actionable=sum(r["status"]=="REVIEW" for r in rows)
-    return {"summary":"Heuristic configuration review; raw configuration content is never included in output.","rows":rows,"metrics":{"devices":len(seen),"checks":len(rows),"review":actionable},"actionable":actionable}
+    return {"summary":"Heuristic configuration review; raw configuration content is never included in output.","rows":rows,"metrics":{"devices_requiring_review":len({row["device"] for row in rows if row["status"]=="REVIEW"}),"devices":len(seen),"checks":len(rows),"review":actionable},"actionable":actionable}
