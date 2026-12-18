@@ -1,0 +1,8 @@
+{
+  "devices": [
+    {
+      "name": "edge-01",
+      "config": "hostname edge-01\nip ssh version 2\nservice password-encryption\nno ip http server\nno ip http secure-server\nlogging host 192.0.2.10\nline vty 0 4\n login local\n transport input ssh\n!"
+    }
+  ]
+}

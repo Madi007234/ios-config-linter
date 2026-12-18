@@ -1,13 +1,76 @@
 # IOS Configuration Linter
 
-Offline review of Cisco IOS text configuration for basic management-plane hardening.
+Rule-driven offline Cisco configuration review with remediation suggestions.
+
+**Python 3.10+ · No runtime dependencies · Offline-first · JSON / CSV / Markdown / HTML**
+
+## Why use it?
+
+Analyze multiple sanitized startup/running configurations; inspect SSH, VTY management, HTTP server, logging and SNMP policy indicators without connecting to devices.
 
 ## Quick start
 
 ```bash
-python app.py examples/router.conf
+git clone https://github.com/Madi007234/ios-config-linter.git
+cd ios-config-linter
+python app.py examples/sample.json
+python app.py examples/sample.json --format html --output report.html
 ```
 
-## Scope
+Open `report.html` in any browser. The report includes summary metrics and a searchable table; it requires no server or JavaScript libraries.
 
-A reproducible portfolio lab, prepared with AI assistance for study and experimentation. Sample data is synthetic. Review and adapt before production use.
+## Example input
+
+```json
+{
+  "devices": [
+    {
+      "name": "edge-01",
+      "config": "hostname edge-01\nip ssh version 2\nservice password-encryption\nno ip http server\nno ip http secure-server\nlogging host 192.0.2.10\nline vty 0 4\n login local\n transport input ssh\n!"
+    }
+  ]
+}
+```
+
+## CLI reference
+
+| Option | Purpose |
+| --- | --- |
+| `FILE` | JSON input with the structure shown above |
+| `--format json\|csv\|markdown\|html` | Select format (default JSON) |
+| `--output PATH` | Write locally instead of printing |
+| `--strict` | Exit 2 when actionable findings exist; invalid input exits 1 |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[JSON input] --> B[Domain validation]
+    B --> C[Analysis engine]
+    C --> D[Structured result]
+    D --> E[JSON / CSV / Markdown / HTML]
+```
+
+`app.py` handles arguments, `ios_config_linter/engine.py` owns domain rules, `reporting.py` renders results, and `tests/` exercises correctness and failure cases.
+
+## Example report
+
+[Open the generated demonstration report](examples/demo.html) (download and open locally). All example data is synthetic.
+
+## Development
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+## Assumptions and limitations
+
+This is a small heuristic ruleset, not a CIS-certified compliance tool. IOS defaults, explicit negation, platform variants, and full AAA semantics require manual review. Never commit real credentials or configs.
+
+## Contributing
+
+Open an issue describing a reproducible example, expected result, and actual result. Add a test for domain changes; never include credentials or private data.
+
+## Project status
+
+Version 0.2.0 is an educational, AI-assisted portfolio prototype. It is not a certified or production-grade product. Test on representative inputs before use.

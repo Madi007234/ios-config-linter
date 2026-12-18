@@ -1,0 +1,7 @@
+[project]
+name = "ios-config-linter"
+version = "0.2.0"
+description = "Rule-driven offline Cisco configuration review with remediation suggestions."
+requires-python = ">=3.10"
+[tool.setuptools.packages.find]
+include = ["ios_config_linter*"]
